@@ -202,7 +202,7 @@ $('notes').innerHTML=`<h2>How the data was cleaned and estimated</h2><p>The file
 <tr><td>One audience listed twice</td><td>“JioTV+: LiveTV &amp; OTTs” and “Jiotv+”</td><td>Both say 18M users. JioTV+ runs only on TVs, so it is one audience, counted once.</td></tr>
 <tr><td>Possible double count</td><td>Jio Set Top Box and JioTV+</td><td>Kept apart, because a box home screen and an app are bought separately. JioTV+ is preinstalled on the box, so do not add their reach.</td></tr>
 <tr><td>Users cannot be right</td><td>NewsBytes</td><td>${big(nb.givenUsers)} users given, about 1.1M Indian visits measured. Corrected to ${big(nb.users)}.</td></tr>
-<tr><td>Users look high</td><td>Navbharat Times, Learn CBSE</td><td>Above measured visits, but within what two tools can disagree by. Kept and flagged.</td></tr>
+<tr><td>Users look high</td><td>Navbharat Times, Learn CBSE, Live Hindustan</td><td>Above measured visits, but within what two tools can disagree by. Kept and flagged.</td></tr>
 <tr><td>Price outliers</td><td>Samsung TV Plus ₹330, Plex ₹265, Sun NXT ₹245</td><td>At least 1.5× the median for their type. Price kept and flagged, floor worked out from the limit, average CPM also shown without them.</td></tr>
 <tr><td>Global services</td><td>Viki, Plex, DramaBox, TCL Channel, Coolita Channel</td><td>They have Indian users. Kept and labelled.</td></tr>
 <tr><td>India audience not verified</td><td>BrowseHere, MovieArk, Soda Reels, Fun Drama</td><td>No public evidence for their India base. Flagged, low confidence. Filter them out with “India audience”.</td></tr></tbody></table></div>

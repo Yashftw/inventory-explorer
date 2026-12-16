@@ -49,9 +49,9 @@ export function build(csv){
     const strong=STATES.filter(s=>idx[s]>=.5), cover=sum(strong.map(stPop)), national=cover>=.6;
     const mIdx=Object.fromEntries(METROS.map(m=>{const i=CELLS.findIndex(c=>c.id===m);return[m,geo[i]/pop[i]]}));
     const geoTags=[...(national?['National']:[]),'Top 8 metros',...METROS.filter(m=>mIdx[m]>=.5),...strong.map(s=>s==='Delhi NCR'?null:s).filter(Boolean)];
-    F.geo={status:'estimated',conf:(e.home||langs.length===1)?'Medium':(e.market==='India audience unverified'?'Low':'Medium'),src:['iamai25','iamai24'],
+    F.geo={status:'estimated',conf:(e.home||langs.length===1)?'Medium':(e.market==='India audience unverified'?'Low':'Medium'),src:['iamai25','iamai24m'],
       method:(e.natural?`Follows where internet users live, because ${e.natWhy}.`:`Each language’s audience is spread over the places where that language is used online.`)+(e.home?` Then lifted in ${Object.entries(e.home).filter(x=>x[1]>1).map(x=>x[0]).join(', ')}, its home markets.`:'')+` Tagged to a place when its share there is at least half of that place’s share of Indian internet users.${national?` Tagged National: strong places hold ${pc(cover)} of internet users.`:` Not tagged National: strong places hold only ${pc(cover)} of internet users.`}`};
-    F.metro={status:'estimated',conf:e.market==='India audience unverified'?'Low':'Medium',src:screen==='CTV'?['iamai24','wppCtv','kantarCtv']:['iamai24','ormaxMetro'],
+    F.metro={status:'estimated',conf:e.market==='India audience unverified'?'Low':'Medium',src:screen==='CTV'?['iamai24m','wppCtv','kantarCtv']:['iamai24m','ormaxMetro'],
       method:`${pc(metro)} of users in the top 8 metros. Metros hold about 13% of internet users; ${screen==='CTV'?'smart TVs lift that 2.6×':screen==='Web'?'web news and services lift that 1.2×':'OTT viewing is spread about the same'}, then ×${(e.metroK||1).toFixed(2)} for this property.`};
     // gender (known-gender share of women), then unknown
     let women,gm,gs,gconf;

@@ -167,7 +167,7 @@
        "conf": "Medium",
        "src": [
         "iamai25",
-        "iamai24"
+        "iamai24m"
        ],
        "method": "Each language’s audience is spread over the places where that language is used online. Tagged to a place when its share there is at least half of that place’s share of Indian internet users. Tagged National: strong places hold 98% of internet users."
       },
@@ -175,7 +175,7 @@
        "status": "estimated",
        "conf": "Medium",
        "src": [
-        "iamai24",
+        "iamai24m",
         "ormaxMetro"
        ],
        "method": "15% of users in the top 8 metros. Metros hold about 13% of internet users; OTT viewing is spread about the same, then ×1.15 for this property."
@@ -424,7 +424,7 @@
        "conf": "Medium",
        "src": [
         "iamai25",
-        "iamai24"
+        "iamai24m"
        ],
        "method": "Each language’s audience is spread over the places where that language is used online. Tagged to a place when its share there is at least half of that place’s share of Indian internet users. Tagged National: strong places hold 95% of internet users."
       },
@@ -432,7 +432,7 @@
        "status": "estimated",
        "conf": "Medium",
        "src": [
-        "iamai24",
+        "iamai24m",
         "wppCtv",
         "kantarCtv"
        ],
@@ -671,7 +671,7 @@
        "conf": "Medium",
        "src": [
         "iamai25",
-        "iamai24"
+        "iamai24m"
        ],
        "method": "Each language’s audience is spread over the places where that language is used online. Tagged to a place when its share there is at least half of that place’s share of Indian internet users. Tagged National: strong places hold 84% of internet users."
       },
@@ -679,7 +679,7 @@
        "status": "estimated",
        "conf": "Medium",
        "src": [
-        "iamai24",
+        "iamai24m",
         "ormaxMetro"
        ],
        "method": "16% of users in the top 8 metros. Metros hold about 13% of internet users; OTT viewing is spread about the same, then ×0.85 for this property."
@@ -899,7 +899,7 @@
        "conf": "Medium",
        "src": [
         "iamai25",
-        "iamai24"
+        "iamai24m"
        ],
        "method": "Each language’s audience is spread over the places where that language is used online. Tagged to a place when its share there is at least half of that place’s share of Indian internet users. Tagged National: strong places hold 65% of internet users."
       },
@@ -907,7 +907,7 @@
        "status": "estimated",
        "conf": "Medium",
        "src": [
-        "iamai24",
+        "iamai24m",
         "ormaxMetro"
        ],
        "method": "12% of users in the top 8 metros. Metros hold about 13% of internet users; web news and services lift that 1.2×, then ×1.00 for this property."
@@ -1118,7 +1118,7 @@
        "conf": "Medium",
        "src": [
         "iamai25",
-        "iamai24"
+        "iamai24m"
        ],
        "method": "Each language’s audience is spread over the places where that language is used online. Tagged to a place when its share there is at least half of that place’s share of Indian internet users. Tagged National: strong places hold 65% of internet users."
       },
@@ -1126,7 +1126,7 @@
        "status": "estimated",
        "conf": "Medium",
        "src": [
-        "iamai24",
+        "iamai24m",
         "ormaxMetro"
        ],
        "method": "11% of users in the top 8 metros. Metros hold about 13% of internet users; OTT viewing is spread about the same, then ×1.00 for this property."
@@ -1381,7 +1381,7 @@
        "conf": "Medium",
        "src": [
         "iamai25",
-        "iamai24"
+        "iamai24m"
        ],
        "method": "Each language’s audience is spread over the places where that language is used online. Tagged to a place when its share there is at least half of that place’s share of Indian internet users. Tagged National: strong places hold 92% of internet users."
       },
@@ -1389,7 +1389,7 @@
        "status": "estimated",
        "conf": "Medium",
        "src": [
-        "iamai24",
+        "iamai24m",
         "ormaxMetro"
        ],
        "method": "13% of users in the top 8 metros. Metros hold about 13% of internet users; OTT viewing is spread about the same, then ×1.05 for this property."
@@ -1635,7 +1635,7 @@
        "conf": "Medium",
        "src": [
         "iamai25",
-        "iamai24"
+        "iamai24m"
        ],
        "method": "Each language’s audience is spread over the places where that language is used online. Tagged to a place when its share there is at least half of that place’s share of Indian internet users. Tagged National: strong places hold 89% of internet users."
       },
@@ -1643,7 +1643,7 @@
        "status": "estimated",
        "conf": "Medium",
        "src": [
-        "iamai24",
+        "iamai24m",
         "wppCtv",
         "kantarCtv"
        ],
@@ -1881,7 +1881,7 @@
        "conf": "Medium",
        "src": [
         "iamai25",
-        "iamai24"
+        "iamai24m"
        ],
        "method": "Each language’s audience is spread over the places where that language is used online. Tagged to a place when its share there is at least half of that place’s share of Indian internet users. Tagged National: strong places hold 61% of internet users."
       },
@@ -1889,7 +1889,7 @@
        "status": "estimated",
        "conf": "Medium",
        "src": [
-        "iamai24",
+        "iamai24m",
         "ormaxMetro"
        ],
        "method": "45% of users in the top 8 metros. Metros hold about 13% of internet users; OTT viewing is spread about the same, then ×1.90 for this property."
@@ -2147,7 +2147,7 @@
        "conf": "Medium",
        "src": [
         "iamai25",
-        "iamai24"
+        "iamai24m"
        ],
        "method": "Each language’s audience is spread over the places where that language is used online. Tagged to a place when its share there is at least half of that place’s share of Indian internet users. Tagged National: strong places hold 95% of internet users."
       },
@@ -2155,7 +2155,7 @@
        "status": "estimated",
        "conf": "Medium",
        "src": [
-        "iamai24",
+        "iamai24m",
         "wppCtv",
         "kantarCtv"
        ],
@@ -2412,7 +2412,7 @@
        "conf": "Medium",
        "src": [
         "iamai25",
-        "iamai24"
+        "iamai24m"
        ],
        "method": "Each language’s audience is spread over the places where that language is used online. Tagged to a place when its share there is at least half of that place’s share of Indian internet users. Tagged National: strong places hold 95% of internet users."
       },
@@ -2420,7 +2420,7 @@
        "status": "estimated",
        "conf": "Medium",
        "src": [
-        "iamai24",
+        "iamai24m",
         "wppCtv",
         "kantarCtv"
        ],
@@ -2661,7 +2661,7 @@
        "conf": "Medium",
        "src": [
         "iamai25",
-        "iamai24"
+        "iamai24m"
        ],
        "method": "Each language’s audience is spread over the places where that language is used online. Tagged to a place when its share there is at least half of that place’s share of Indian internet users. Not tagged National: strong places hold only 23% of internet users."
       },
@@ -2669,7 +2669,7 @@
        "status": "estimated",
        "conf": "Medium",
        "src": [
-        "iamai24",
+        "iamai24m",
         "ormaxMetro"
        ],
        "method": "18% of users in the top 8 metros. Metros hold about 13% of internet users; OTT viewing is spread about the same, then ×1.25 for this property."
@@ -2908,7 +2908,7 @@
        "conf": "Medium",
        "src": [
         "iamai25",
-        "iamai24"
+        "iamai24m"
        ],
        "method": "Each language’s audience is spread over the places where that language is used online. Tagged to a place when its share there is at least half of that place’s share of Indian internet users. Tagged National: strong places hold 61% of internet users."
       },
@@ -2916,7 +2916,7 @@
        "status": "estimated",
        "conf": "Medium",
        "src": [
-        "iamai24",
+        "iamai24m",
         "ormaxMetro"
        ],
        "method": "44% of users in the top 8 metros. Metros hold about 13% of internet users; OTT viewing is spread about the same, then ×1.90 for this property."
@@ -3149,7 +3149,7 @@
        "conf": "Low",
        "src": [
         "iamai25",
-        "iamai24"
+        "iamai24m"
        ],
        "method": "Each language’s audience is spread over the places where that language is used online. Tagged to a place when its share there is at least half of that place’s share of Indian internet users. Tagged National: strong places hold 77% of internet users."
       },
@@ -3157,7 +3157,7 @@
        "status": "estimated",
        "conf": "Low",
        "src": [
-        "iamai24",
+        "iamai24m",
         "ormaxMetro"
        ],
        "method": "13% of users in the top 8 metros. Metros hold about 13% of internet users; OTT viewing is spread about the same, then ×0.75 for this property."
@@ -3392,7 +3392,7 @@
        "conf": "Medium",
        "src": [
         "iamai25",
-        "iamai24"
+        "iamai24m"
        ],
        "method": "Each language’s audience is spread over the places where that language is used online. Tagged to a place when its share there is at least half of that place’s share of Indian internet users. Tagged National: strong places hold 91% of internet users."
       },
@@ -3400,7 +3400,7 @@
        "status": "estimated",
        "conf": "Low",
        "src": [
-        "iamai24",
+        "iamai24m",
         "ormaxMetro"
        ],
        "method": "30% of users in the top 8 metros. Metros hold about 13% of internet users; OTT viewing is spread about the same, then ×1.00 for this property."
@@ -3468,7 +3468,7 @@
        "src": [
         "fun"
        ],
-       "method": "App Store lists English only, so it is not tagged Hindi. The split between languages is an estimate and does not change reach."
+       "method": "App Store listed English only, so it is not tagged Hindi. The listing has since been removed (checked December 2026). The split between languages is an estimate and does not change reach."
       },
       "tier": {
        "status": "estimated",
@@ -3641,7 +3641,7 @@
        "conf": "Medium",
        "src": [
         "iamai25",
-        "iamai24"
+        "iamai24m"
        ],
        "method": "Each language’s audience is spread over the places where that language is used online. Tagged to a place when its share there is at least half of that place’s share of Indian internet users. Tagged National: strong places hold 81% of internet users."
       },
@@ -3649,7 +3649,7 @@
        "status": "estimated",
        "conf": "Medium",
        "src": [
-        "iamai24",
+        "iamai24m",
         "wppCtv",
         "kantarCtv"
        ],
@@ -3888,7 +3888,7 @@
        "conf": "Low",
        "src": [
         "iamai25",
-        "iamai24"
+        "iamai24m"
        ],
        "method": "Each language’s audience is spread over the places where that language is used online. Tagged to a place when its share there is at least half of that place’s share of Indian internet users. Tagged National: strong places hold 87% of internet users."
       },
@@ -3896,7 +3896,7 @@
        "status": "estimated",
        "conf": "Low",
        "src": [
-        "iamai24",
+        "iamai24m",
         "wppCtv",
         "kantarCtv"
        ],
@@ -4139,7 +4139,7 @@
        "conf": "Medium",
        "src": [
         "iamai25",
-        "iamai24"
+        "iamai24m"
        ],
        "method": "Each language’s audience is spread over the places where that language is used online. Tagged to a place when its share there is at least half of that place’s share of Indian internet users. Tagged National: strong places hold 92% of internet users."
       },
@@ -4147,7 +4147,7 @@
        "status": "estimated",
        "conf": "Medium",
        "src": [
-        "iamai24",
+        "iamai24m",
         "wppCtv",
         "kantarCtv"
        ],
@@ -4402,7 +4402,7 @@
        "conf": "Medium",
        "src": [
         "iamai25",
-        "iamai24"
+        "iamai24m"
        ],
        "method": "Each language’s audience is spread over the places where that language is used online. Tagged to a place when its share there is at least half of that place’s share of Indian internet users. Tagged National: strong places hold 95% of internet users."
       },
@@ -4410,7 +4410,7 @@
        "status": "estimated",
        "conf": "Medium",
        "src": [
-        "iamai24",
+        "iamai24m",
         "wppCtv",
         "kantarCtv"
        ],
@@ -4662,7 +4662,7 @@
        "conf": "Medium",
        "src": [
         "iamai25",
-        "iamai24"
+        "iamai24m"
        ],
        "method": "Each language’s audience is spread over the places where that language is used online. Tagged to a place when its share there is at least half of that place’s share of Indian internet users. Tagged National: strong places hold 86% of internet users."
       },
@@ -4670,7 +4670,7 @@
        "status": "estimated",
        "conf": "Medium",
        "src": [
-        "iamai24",
+        "iamai24m",
         "wppCtv",
         "kantarCtv"
        ],
@@ -4933,7 +4933,7 @@
        "conf": "Medium",
        "src": [
         "iamai25",
-        "iamai24"
+        "iamai24m"
        ],
        "method": "Each language’s audience is spread over the places where that language is used online. Tagged to a place when its share there is at least half of that place’s share of Indian internet users. Tagged National: strong places hold 95% of internet users."
       },
@@ -4941,7 +4941,7 @@
        "status": "estimated",
        "conf": "Medium",
        "src": [
-        "iamai24",
+        "iamai24m",
         "wppCtv",
         "kantarCtv"
        ],
@@ -5180,7 +5180,7 @@
        "conf": "Low",
        "src": [
         "iamai25",
-        "iamai24"
+        "iamai24m"
        ],
        "method": "Each language’s audience is spread over the places where that language is used online. Tagged to a place when its share there is at least half of that place’s share of Indian internet users. Tagged National: strong places hold 90% of internet users."
       },
@@ -5188,7 +5188,7 @@
        "status": "estimated",
        "conf": "Low",
        "src": [
-        "iamai24",
+        "iamai24m",
         "wppCtv",
         "kantarCtv"
        ],
@@ -5426,7 +5426,7 @@
        "conf": "Medium",
        "src": [
         "iamai25",
-        "iamai24"
+        "iamai24m"
        ],
        "method": "Each language’s audience is spread over the places where that language is used online. Tagged to a place when its share there is at least half of that place’s share of Indian internet users. Tagged National: strong places hold 88% of internet users."
       },
@@ -5434,7 +5434,7 @@
        "status": "estimated",
        "conf": "Medium",
        "src": [
-        "iamai24",
+        "iamai24m",
         "ormaxMetro"
        ],
        "method": "38% of users in the top 8 metros. Metros hold about 13% of internet users; web news and services lift that 1.2×, then ×1.35 for this property."
@@ -5535,7 +5535,7 @@
      "csvName": "newsbytesapp.com",
      "csvType": "Web",
      "prop": "NewsBytes",
-     "users": 660000,
+     "users": 620000,
      "givenUsers": 15000000,
      "cpm": 80,
      "floor": 55,
@@ -5658,14 +5658,14 @@
       {
        "type": "users",
        "short": "Users corrected",
-       "text": "Given 15M, corrected to 660K"
+       "text": "Given 15M, corrected to 620K"
       }
      ],
      "F": {
       "users": {
        "status": "estimated",
        "conf": "Low",
-       "method": "Corrected. The CSV gives 15M users but the site gets only 1.08M monthly visits from India (Similarweb). Users cannot be many times the visits, and no measurement gap explains 14×. Replaced with visits ÷ 1.6, the median visits per user on the sites here that pass this check.",
+       "method": "Corrected. The CSV gives 15M users but the site gets only 1.08M monthly visits from India (Similarweb). Users cannot be many times the visits, and no measurement gap explains 14×. Replaced with visits ÷ 1.7, the median visits per user on the sites here that pass this check.",
        "src": [
         "swNews"
        ]
@@ -5675,7 +5675,7 @@
        "conf": "Medium",
        "src": [
         "iamai25",
-        "iamai24"
+        "iamai24m"
        ],
        "method": "Each language’s audience is spread over the places where that language is used online. Tagged to a place when its share there is at least half of that place’s share of Indian internet users. Tagged National: strong places hold 95% of internet users."
       },
@@ -5683,7 +5683,7 @@
        "status": "estimated",
        "conf": "Medium",
        "src": [
-        "iamai24",
+        "iamai24m",
         "ormaxMetro"
        ],
        "method": "31% of users in the top 8 metros. Metros hold about 13% of internet users; web news and services lift that 1.2×, then ×1.20 for this property."
@@ -5913,7 +5913,7 @@
        "conf": "Medium",
        "src": [
         "iamai25",
-        "iamai24"
+        "iamai24m"
        ],
        "method": "Follows where internet users live, because cricket scores need little English, so reach follows internet users, not English readers. Tagged to a place when its share there is at least half of that place’s share of Indian internet users. Tagged National: strong places hold 100% of internet users."
       },
@@ -5921,7 +5921,7 @@
        "status": "estimated",
        "conf": "Medium",
        "src": [
-        "iamai24",
+        "iamai24m",
         "ormaxMetro"
        ],
        "method": "16% of users in the top 8 metros. Metros hold about 13% of internet users; web news and services lift that 1.2×, then ×1.05 for this property."
@@ -6145,7 +6145,7 @@
        "conf": "Medium",
        "src": [
         "iamai25",
-        "iamai24"
+        "iamai24m"
        ],
        "method": "Each language’s audience is spread over the places where that language is used online. Then lifted in Delhi NCR, Uttar Pradesh, Maharashtra, its home markets. Tagged to a place when its share there is at least half of that place’s share of Indian internet users. Not tagged National: strong places hold only 59% of internet users."
       },
@@ -6153,7 +6153,7 @@
        "status": "estimated",
        "conf": "Medium",
        "src": [
-        "iamai24",
+        "iamai24m",
         "ormaxMetro"
        ],
        "method": "19% of users in the top 8 metros. Metros hold about 13% of internet users; web news and services lift that 1.2×, then ×1.30 for this property."
@@ -6389,7 +6389,7 @@
        "conf": "Medium",
        "src": [
         "iamai25",
-        "iamai24"
+        "iamai24m"
        ],
        "method": "Follows where internet users live, because CBSE schools are spread across India. Tagged to a place when its share there is at least half of that place’s share of Indian internet users. Tagged National: strong places hold 100% of internet users."
       },
@@ -6397,7 +6397,7 @@
        "status": "estimated",
        "conf": "Medium",
        "src": [
-        "iamai24",
+        "iamai24m",
         "ormaxMetro"
        ],
        "method": "16% of users in the top 8 metros. Metros hold about 13% of internet users; web news and services lift that 1.2×, then ×1.10 for this property."
@@ -6639,7 +6639,7 @@
        "conf": "Medium",
        "src": [
         "iamai25",
-        "iamai24"
+        "iamai24m"
        ],
        "method": "Each language’s audience is spread over the places where that language is used online. Then lifted in Delhi NCR, its home markets. Tagged to a place when its share there is at least half of that place’s share of Indian internet users. Tagged National: strong places hold 88% of internet users."
       },
@@ -6647,7 +6647,7 @@
        "status": "estimated",
        "conf": "Medium",
        "src": [
-        "iamai24",
+        "iamai24m",
         "ormaxMetro"
        ],
        "method": "33% of users in the top 8 metros. Metros hold about 13% of internet users; web news and services lift that 1.2×, then ×1.00 for this property."
@@ -6844,14 +6844,20 @@
      "tier": "Standard",
      "market": "Indian service",
      "minors": false,
-     "flags": [],
+     "flags": [
+      {
+       "type": "users",
+       "short": "Check users",
+       "text": "45M users is above 29M measured visits"
+      }
+     ],
      "F": {
       "users": {
        "status": "given",
-       "conf": "Medium",
-       "method": "45M given in the CSV. 73.3M monthly visits (Semrush), so about 1.6 visits per user. Consistent.",
+       "conf": "Low",
+       "method": "45M given in the CSV and kept, but it is above 29M monthly visits from India (Similarweb). Two tools can disagree by this much, so it is flagged, not changed. Ask the publisher for analytics.",
        "src": [
-        "seLh"
+        "swLh"
        ]
       },
       "geo": {
@@ -6859,7 +6865,7 @@
        "conf": "Medium",
        "src": [
         "iamai25",
-        "iamai24"
+        "iamai24m"
        ],
        "method": "Each language’s audience is spread over the places where that language is used online. Then lifted in Bihar, Uttar Pradesh, Jharkhand, Uttarakhand, its home markets. Tagged to a place when its share there is at least half of that place’s share of Indian internet users. Not tagged National: strong places hold only 48% of internet users."
       },
@@ -6867,7 +6873,7 @@
        "status": "estimated",
        "conf": "Medium",
        "src": [
-        "iamai24",
+        "iamai24m",
         "ormaxMetro"
        ],
        "method": "7.1% of users in the top 8 metros. Metros hold about 13% of internet users; web news and services lift that 1.2×, then ×0.80 for this property."
@@ -7080,7 +7086,7 @@
        "conf": "Medium",
        "src": [
         "iamai25",
-        "iamai24"
+        "iamai24m"
        ],
        "method": "Each language’s audience is spread over the places where that language is used online. Then lifted in Uttar Pradesh, Bihar, Uttarakhand, Punjab, Haryana, Jharkhand, its home markets. Tagged to a place when its share there is at least half of that place’s share of Indian internet users. Not tagged National: strong places hold only 48% of internet users."
       },
@@ -7088,7 +7094,7 @@
        "status": "estimated",
        "conf": "Medium",
        "src": [
-        "iamai24",
+        "iamai24m",
         "ormaxMetro"
        ],
        "method": "8.8% of users in the top 8 metros. Metros hold about 13% of internet users; web news and services lift that 1.2×, then ×0.95 for this property."
@@ -7296,7 +7302,7 @@
        "conf": "Medium",
        "src": [
         "iamai25",
-        "iamai24"
+        "iamai24m"
        ],
        "method": "Each language’s audience is spread over the places where that language is used online. Tagged to a place when its share there is at least half of that place’s share of Indian internet users. Not tagged National: strong places hold only 20% of internet users."
       },
@@ -7304,7 +7310,7 @@
        "status": "estimated",
        "conf": "Medium",
        "src": [
-        "iamai24",
+        "iamai24m",
         "ormaxMetro"
        ],
        "method": "21% of users in the top 8 metros. Metros hold about 13% of internet users; web news and services lift that 1.2×, then ×1.25 for this property."
@@ -7661,15 +7667,19 @@
    "CTV": 220,
    "Web": 70
   },
-  "vpu": 1.6297777777777778,
+  "vpu": 1.7254878670148397,
   "sources": {
    "iamai25": [
     "IAMAI–Kantar, Internet in India 2025 (958M active users, 57% rural)",
     "https://yourstory.com/2026/01/indias-internet-user-base-crosses-950-million-2025-iamai-report"
    ],
    "iamai24": [
-    "IAMAI–Kantar, Internet in India 2024 (53:47 men:women; top 9 metros 14% of users)",
-    "https://www.iamai.in/sites/default/files/research/Kantar_%20IAMAI%20report_2024_.pdf"
+    "IAMAI–Kantar, Internet in India 2024, in Business Standard (53:47 men:women)",
+    "https://www.business-standard.com/industry/news/india-to-exceed-900mn-internet-users-by-2025-125011600669_1.html"
+   ],
+   "iamai24m": [
+    "IAMAI–Kantar, Internet in India 2024, in Outlook Money (top 9 metros 14% of users)",
+    "https://www.outlookmoney.com/news/bharat-overtakes-india-in-adding-new-internet-users-for-the-fourth-consecutive-year-in-2024-iamai-kantar"
    ],
    "kantarCtv": [
     "Kantar Media Compass Q1 2026 (CTV: 53:47, 46% aged 25–44, 60% NCCS A, one in three rural)",
@@ -7737,7 +7747,7 @@
    ],
    "coolita": [
     "QYOU Media on Coolita (India channels on Croma, Thomson, Panasonic, Lloyd TVs)",
-    "https://digitaltveurope.com/2023/10/27/indias-qyou-media-fast-channels-launch-on-coolita"
+    "https://www.afaqs.com/news/ott-streaming/qyou-media-indias-q-play-announces-global-distribution-partnership-with-coolita"
    ],
    "browse": [
     "36Kr on BrowseHere (14M downloads worldwide, led by Brazil)",
@@ -7760,7 +7770,7 @@
     "https://apps.apple.com/gb/app/id6758488784"
    ],
    "fun": [
-    "Fun Drama App Store listing (English only)",
+    "Fun Drama App Store listing (English only; listing removed since checked, December 2026)",
     "https://apps.apple.com/us/app/-/id6758428838"
    ],
    "swMoney": [
@@ -7790,10 +7800,6 @@
    "swLh": [
     "Similarweb, livehindustan.com",
     "https://www.similarweb.com/website/livehindustan.com/"
-   ],
-   "seLh": [
-    "Semrush, top Indian news sites (livehindustan.com visits)",
-    "https://semrush.com/website/top/india/news-and-media/"
    ],
    "swJag": [
     "Similarweb, jagran.com",
