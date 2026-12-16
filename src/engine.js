@@ -18,8 +18,8 @@ function make(data){
   function fails(l,f){const o=[];
     if(!any(f.platform,l.plat))o.push('platform'); if(!any(f.media,l.media))o.push('media'); if(!any(f.env,l.env))o.push('env');
     if(!any(f.geo,l.geoTags))o.push('geo'); if(!any(f.category,l.cats))o.push('category'); if(!any(f.language,l.langs))o.push('language');
-    if((f.floorMin!=null&&l.floor<f.floorMin)||(f.floorMax!=null&&l.floor>f.floorMax))o.push('floor');
-    if((f.cpmMin!=null&&l.cpm<f.cpmMin)||(f.cpmMax!=null&&l.cpm>f.cpmMax))o.push('cpm');
+    if((f.floorMin!=null||f.floorMax!=null)&&(l.floor==null||(f.floorMin!=null&&l.floor<f.floorMin)||(f.floorMax!=null&&l.floor>f.floorMax)))o.push('floor');
+    if((f.cpmMin!=null||f.cpmMax!=null)&&(l.cpm==null||(f.cpmMin!=null&&l.cpm<f.cpmMin)||(f.cpmMax!=null&&l.cpm>f.cpmMax)))o.push('cpm');
     if(!any(f.affinity,l.aff))o.push('affinity');
     for(const k of['gender','age','income'])if(!fit(l,k,f[k],f.weak))o.push(k);
     if(!any(f.tier,[l.tier]))o.push('tier'); if(!any(f.market,[l.market]))o.push('market'); return o}
@@ -29,14 +29,16 @@ function make(data){
   const mult=p=>p.geo*p.gender*p.age*p.income;
   // merged view of one property over the given lines; the biggest line counts fully, others only for people not already reached
   function merge(p,lines,f){
-    const L=[...lines].sort((a,b)=>b.users-a.users), w=L.map((l,i)=>i?1-p.overlap:1), tot=sum(L.map((l,i)=>w[i]*l.users));
-    const avg=get=>{const n=get(L[0]).length,o=Array(n).fill(0);L.forEach((l,i)=>get(l).forEach((x,j)=>o[j]+=x*w[i]*l.users/tot));return o};
-    const on=cellsFor(f.geo), seg=L.map((l,i)=>{const q=parts(l,f);return{q,r:w[i]*l.users*mult(q)}});
-    const reach=Math.max(1,Math.min(Math.round(tot),Math.round(sum(seg.map(s=>s.r)))));
-    const cells=M.cells.map((_,c)=>sum(L.map((l,i)=>w[i]*l.users*l.geo[c]*on[c]*seg[i].q.gender*seg[i].q.age*seg[i].q.income)));
-    const vol=sum(L.map(l=>l.users)), wp=k=>Math.round(sum(L.map(l=>l[k]*l.users))/vol);
+    // a row without users adds no reach and is never counted as zero users: with no users at all, users and reach are null
+    const L=[...lines].sort((a,b)=>(b.users??-1)-(a.users??-1)), known=L.some(l=>l.users!=null), w=L.map((l,i)=>l.users==null?0:i?1-p.overlap:1), U=l=>l.users??0, tot=sum(L.map((l,i)=>w[i]*U(l)));
+    const avg=get=>{const n=get(L[0]).length,o=Array(n).fill(0);L.forEach((l,i)=>get(l).forEach((x,j)=>o[j]+=x*(tot?w[i]*U(l)/tot:1/L.length)));return o};
+    const on=cellsFor(f.geo), seg=L.map((l,i)=>{const q=parts(l,f);return{q,r:w[i]*U(l)*mult(q)}});
+    const reach=known?Math.max(1,Math.min(Math.round(tot),Math.round(sum(seg.map(s=>s.r))))):null;
+    const cells=M.cells.map((_,c)=>sum(L.map((l,i)=>w[i]*U(l)*l.geo[c]*on[c]*seg[i].q.gender*seg[i].q.age*seg[i].q.income)));
+    // price weighted by users over rows that give one; null when no row gives a price
+    const wp=k=>{const P=L.filter(l=>l[k]!=null);if(!P.length)return null;const v=sum(P.map(U));return Math.round(v?sum(P.map(l=>l[k]*U(l)))/v:sum(P.map(l=>l[k]))/P.length)};
     const uniq=k=>[...new Set(L.flatMap(l=>l[k]))];
-    return{prop:p,id:p.id,name:p.name,lines:L,users:Math.round(tot),reach,cells,cpm:wp('cpm'),floor:wp('floor'),gender:avg(l=>l.gender),age:avg(l=>l.age),inc:avg(l=>l.inc),
+    return{prop:p,id:p.id,name:p.name,lines:L,users:known?Math.round(tot):null,reach,cells,cpm:wp('cpm'),floor:wp('floor'),gender:avg(l=>l.gender),age:avg(l=>l.age),inc:avg(l=>l.inc),
       env:uniq('env'),media:uniq('media'),plat:uniq('plat'),cats:uniq('cats'),langs:M.langs.filter(x=>L.some(l=>l.langs.includes(x))),aff:uniq('aff'),
       cpmOutlier:L.some(l=>l.cpmOutlier),flags:[...new Map(L.flatMap(l=>l.flags).map(x=>[x.short+x.text,x])).values()],tier:L[0].tier,market:L[0].market,parts:seg.map(s=>s.q),w}}
   function run(f){
@@ -46,9 +48,10 @@ function make(data){
       if(ok.length)hits.push(merge(p,ok,f));
       else{const best=r.sort((a,b)=>a.x.length-b.x.length)[0];if(best.x.length===1)near.push({p,line:best.l,why:best.x[0]})}
     }
-    return{hits,near,avgCpm:hits.length?sum(hits.map(h=>h.cpm))/hits.length:null,
-      avgClean:(()=>{const c=hits.filter(h=>!h.cpmOutlier);return c.length&&c.length<hits.length?sum(c.map(h=>h.cpm))/c.length:null})(),
-      gross:sum(hits.map(h=>h.reach)),unique:unique(hits.map(h=>h.reach),f)}}
+    const priced=hits.filter(h=>h.cpm!=null),c=priced.filter(h=>!h.cpmOutlier),R=hits.map(h=>h.reach).filter(r=>r!=null);
+    return{hits,near,priced:priced.length,avgCpm:priced.length?sum(priced.map(h=>h.cpm))/priced.length:null,
+      avgClean:c.length&&c.length<priced.length?sum(c.map(h=>h.cpm))/c.length:null,
+      gross:sum(R),unique:unique(R,f)}}
   // people reached at least once if audiences overlap at random inside the target group
   function unique(list,f){ if(!list.length)return 0;
     const on=cellsFor(f.geo); let U=M.universe*sum(M.cells.map((c,i)=>c.pop*on[i]));
@@ -64,12 +67,24 @@ function make(data){
 
 // Plain-rule brief reader. No AI call: every word it understood is shown back to the planner.
 function readBrief(text,M){
-  const f=EMPTY(),got=[];let t=' '+text.toLowerCase().replace(/[–—]/g,'-').replace(/₹\s*/g,'₹').replace(/\b(?:rs\.?|inr)\s*(?=\d)/g,'₹')+' ';
+  const f=EMPTY(),got=[],skip=[];let t=' '+text.toLowerCase().replace(/[–—]/g,'-').replace(/₹\s*/g,'₹').replace(/\b(?:rs\.?|inr)\s*(?=\d)/g,'₹')+' ';
   const push=(k,v,l)=>{[].concat(v).forEach(x=>{if(!f[k].includes(x))f[k].push(x)});got.push(l)};
   let m;
   if(m=t.match(/(?:₹\s*)?\b([\d,.]+)\s*(lakhs?|lacs?|l|crores?|cr)\b/)){const n=parseFloat(m[1].replace(/,/g,''));f.budget=n*(m[2][0]==='c'?1e7:1e5);got.push('Budget ₹'+f.budget.toLocaleString('en-IN'));t=t.replace(m[0],' ')}
+  else if(m=t.match(/\bbudget\b(?:\s*(?:of|is|:|=))?\s*₹?\s*(\d+(?:,\d+)*)(?![\d,]*\s*(?:-|to)\s*\d)/)||t.match(/₹?\s*\b()(\d+(?:,\d+)*)\s*budget\b/)){const n=+(m[1]||m[2]).replace(/,/g,'');if(n>=1000){f.budget=n;got.push('Budget ₹'+n.toLocaleString('en-IN'));t=t.replace(m[0],' ')}}
+  // a price range: needs ₹ or the word CPM, floor or price next to it, so "25-34" stays an age range
+  for(const r of t.matchAll(/(₹)?(?<!\d|\d,)(\d{2,4})\s*(?:-|to|and)\s*(₹)?(\d{2,4})(?!\d|,\d)/g)){
+    const lo=+r[2],hi=+r[4],before=t.slice(0,r.index),after=t.slice(r.index+r[0].length),near=/(cpm|floor|price|rate)[^.;,\d]{0,15}$/.test(before)||/^\s*(floor|cpm)/.test(after);
+    if(lo>hi||!(r[1]||r[3]||near&&hi>=100))continue;
+    const fl=/floor[^.;,\d]{0,15}$/.test(before)||/^\s*floor/.test(after),a=fl?'floorMin':'cpmMin',b=fl?'floorMax':'cpmMax';
+    if(f[a]!=null||f[b]!=null)continue;f[a]=lo;f[b]=hi;got.push((fl?'Floor':'Quoted')+` CPM ₹${lo}–${hi}`);t=t.slice(0,r.index)+' '.repeat(r[0].length)+after}
   const price=t.match(/()(?:under|below|less than|up to|upto|max(?:imum)?|within|<=?|≤)\s*(?:a\s*)?(floor)?\s*(?:cpm)?\s*(?:of\s*)?₹?\s*(\d{2,4})(?!\s*-?\s*(?:\d|year|yr|age))/);
-  if(price){const n=+price[3],fl=/floor/.test(price[0])||/floor[^.;,]{0,10}$/.test(t.slice(0,price.index))||/^\s*floor/.test(t.slice(price.index+price[0].length));f[fl?'floorMax':'cpmMax']=n;got.push((fl?'Floor':'Quoted')+' CPM up to ₹'+n);t=t.replace(price[0],' ')}
+  if(price){const n=+price[3],fl=/floor/.test(price[0])||/floor[^.;,]{0,10}$/.test(t.slice(0,price.index))||/^\s*floor/.test(t.slice(price.index+price[0].length));if(f[fl?'floorMax':'cpmMax']==null){f[fl?'floorMax':'cpmMax']=n;got.push((fl?'Floor':'Quoted')+' CPM up to ₹'+n)}t=t.replace(price[0],' ')}
+  // filters can only include, so a negated language or gender is left out and said so
+  const LN='(?:'+M.langs.map(l=>l.toLowerCase()).join('|')+'|bangla|women|woman|females?|ladies|men|man|males?)';
+  for(const n of t.matchAll(new RegExp('\\b(?:not|no|except|excluding|exclude|without|avoid|skip)\\s+(?:in\\s+)?('+LN+'(?:\\s*(?:/|\\bor\\b|\\bnor\\b)\\s*'+LN+')*)\\b','g'))){
+    skip.push(`“${n[0].trim()}”: filters can only include, so pick what you want instead`);t=t.replace(n[0],' '.repeat(n[0].length))}
+  if(/\bnon-?\s?metros?\b/.test(t))skip.push('“non-metros”: there is no filter for places outside the metros, so pick states instead');
   if(/\b(women|woman|females?|ladies|moms?|mothers?|housewives|homemakers)\b/.test(t))push('gender','Female','Gender: Female');
   if(/\b(men|man|males?|dads?|fathers?)\b/.test(t))push('gender','Male','Gender: Male');
   const bands=[[18,24],[25,34],[35,44],[45,54],[55,99]];
@@ -93,6 +108,6 @@ function readBrief(text,M){
   for(const k in cat)if(cat[k].test(t))push('category',k,'Category: '+k);
   const aff={'Cricket fans':/\b(cricket|ipl)\b/,'Movie buffs':/\b(movies?|films?)\b/,'Auto intenders':/\b(auto|cars?|suv|two-?wheelers?)\b/,'Young parents':/\b(parents|mothers|moms)\b/,'Investors':/\b(invest\w*|demat|mutual funds?)\b/,'Working professionals':/\bprofessionals\b/};
   for(const k in aff)if(aff[k].test(t))push('affinity',k,'Affinity: '+k);
-  f.got=[...new Set(got)];return f}
+  f.got=[...new Set(got)];f.skip=skip;return f}
 return{EMPTY,FIT,make,readBrief,GENDERS}})();
 if(typeof module!=='undefined')module.exports=Engine;

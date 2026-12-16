@@ -1,7 +1,8 @@
 import fs from 'node:fs';
 import {CELLS,BASE,TYPICAL,AGES,INCOMES,METROS,STATES,LANGS,sources} from '../data/reference.mjs';
 import {enrichment,OVERLAP} from '../data/enrichment.mjs';
-export function parseCSV(t){return t.replace(/\r/g,'').trim().split('\n').slice(1).map((l,i)=>{const c=[...l.matchAll(/("([^"]*)"|[^,]*)(,|$)/g)].map(m=>m[2]??m[1]);return{csvRow:i+2,name:c[0],type:c[1],cpm:+c[2],users:+c[3].replace(/,/g,'')}})}
+const num=v=>{v=String(v??'').replace(/[,\s]/g,'');return v!==''&&isFinite(+v)?+v:null};
+export function parseCSV(t){return t.replace(/\r/g,'').trim().split('\n').map((l,i)=>[l,i+1]).slice(1).filter(([l])=>!/^[\s,]*$/.test(l)).map(([l,row])=>{const c=[...l.matchAll(/("([^"]*)"|[^,]*)(,|$)/g)].map(m=>m[2]??m[1]);return{csvRow:row,name:(c[0]||'').trim(),type:(c[1]||'').trim(),cpm:num(c[2]),users:num(c[3])}})}
 const sum=a=>a.reduce((x,y)=>x+y,0), norm=a=>{const s=sum(a);return a.map(x=>x/s)};
 const med=a=>{a=[...a].sort((x,y)=>x-y);const n=a.length;return n%2?a[(n-1)/2]:(a[n/2-1]+a[n/2])/2};
 const sig=x=>1/(1+Math.exp(-x)), logit=p=>Math.log(p/(1-p));
@@ -12,17 +13,20 @@ const fmtM=n=>n>=1e6?+(n/1e6).toFixed(n<1e7?2:1)+'M':Math.round(n/1e3)+'K';
 export function build(csv){
   const rows=parseCSV(csv);
   const N=sum(CELLS.map(c=>c.n)), pop=CELLS.map(c=>c.n/N);
-  const medCpm={}; for(const t of ['OTT','CTV','Web']) medCpm[t]=med(rows.filter(r=>r.type===t).map(r=>r.cpm));
+  for(const r of rows){if(!['OTT','CTV','Web','App'].includes(r.type))throw Error(`CSV row ${r.csvRow} (${r.name}): type "${r.type}" is not OTT, CTV, App or Web`);if(!enrichment[r.name+'|'+r.type])throw Error(`CSV row ${r.csvRow}: no entry for "${r.name}|${r.type}" in data/enrichment.mjs`)}
+  const medCpm={}; for(const t of ['OTT','CTV','Web','App']){const p=rows.filter(r=>r.type===t&&r.cpm!=null).map(r=>r.cpm);if(p.length)medCpm[t]=med(p)}
   // visits per user on the web rows where the two figures agree
   const ratio=rows.filter(r=>r.type==='Web').map(r=>{const e=enrichment[r.name+'|Web'];return{r,e,v:e.visits*1e6*(e.india??1)}});
-  const okRatio=ratio.filter(x=>x.v/x.r.users>=1).map(x=>x.v/x.r.users), vpu=med(okRatio);
+  const okRatio=ratio.filter(x=>x.r.users>0&&x.v/x.r.users>=1).map(x=>x.v/x.r.users), vpu=med(okRatio);
   const lines=rows.map(r=>{
-    const e=enrichment[r.name+'|'+r.type]; if(!e) throw Error('no enrichment for '+r.name+' '+r.type);
-    const screen=e.screen||r.type, B=BASE[screen], flags=[], F={};
+    const e=enrichment[r.name+'|'+r.type];
+    const screen=e.screen||(r.type==='App'?'OTT':r.type), B=BASE[screen], flags=[], F={};
     // users
     let users=r.users, uStatus='given', uConf=e.reachConf||'Medium', uMethod=`${fmtM(r.users)} given in the CSV.`, uSrc=[...(e.reachSrc||[])];
-    if(e.reachNote) uMethod+=' '+e.reachNote;
-    if(e.visits){
+    if(users==null){uStatus='missing';uConf='Low';uMethod='Not given in the CSV. Reach is shown as not given and left out of totals; it is never treated as zero.';uSrc=[];
+      flags.push({type:'missing',short:'Users missing',text:`Monthly users not given in the CSV for the ${r.type} row`})}
+    else if(e.reachNote) uMethod+=' '+e.reachNote;
+    if(users!=null&&e.visits){
       const v=e.visits*1e6*(e.india??1), k=v/r.users; uSrc=[e.visSrc];
       const vTxt=`${fmtM(v)} monthly visits${e.india?' from India':''} (${sources[e.visSrc][0].split(',')[0]})`;
       if(k<1/3){users=Math.round(v/vpu/1e4)*1e4;uStatus='estimated';uConf='Low';
@@ -52,7 +56,7 @@ export function build(csv){
     // gender (known-gender share of women), then unknown
     let women,gm,gs,gconf;
     if(Array.isArray(e.g)){let x=logit(B.women);const parts=[];let prev=B.women;for(const[d,w]of e.g){x+=d;const n=sig(x);parts.push(`${n>=prev?'+':'−'}${Math.abs((n-prev)*100).toFixed(1)} points for ${w}`);prev=n}women=sig(x);
-      gm=`Starts at ${pc(B.women)} women among ${B.label}. ${parts.join('; ')}. Result ${pc(women)}.`;gs=[screen==='CTV'?'kantarCtv':'iamai24',...(e.gSrc||[])];gconf=e.market==='India audience unverified'?'Low':'Medium';
+      gm=`Starts at ${pc(B.women)} women among ${B.label}. ${parts.join('; ')}. Result ${pc(women)}.`;gs=[screen==='CTV'?'kantarCtv':'iamai24',...(e.gSrc||[])];gconf=e.gConf||(e.market==='India audience unverified'?'Low':'Medium');
       F.gender={status:'estimated',conf:gconf,method:gm,src:gs}}
     else{women=e.g.women;F.gender={status:'known',conf:'Medium',src:[e.g.src],method:`Similarweb measures ${(women*100).toFixed(1)}% women on this site. Medium, because it is a panel that can miss in-app browsers.`}}
     const unk=e.unknown; const g=round1000([(1-women)*(1-unk),women*(1-unk),unk]);
@@ -69,17 +73,18 @@ export function build(csv){
     F.income={status:'estimated',conf:'Low',src:screen==='CTV'?['kantarCtv']:[],
       method:`Starts from an assumed household income mix for ${B.label}${screen==='CTV'?' (Kantar: 60% are NCCS A)':''}. Moved ${Math.abs(e.rich)<.03?'very little':e.rich>0?'up':'down'}: ${e.richWhy}. Then adjusted for its metro share. No public source gives income by property, so this is always Low.`};
     // price
-    const m=medCpm[r.type], out=r.cpm>=1.5*m?'high':r.cpm<=.5*m?'low':null, cap=1.5*m, d=e.disc;
-    const floor=Math.floor(Math.min(r.cpm,cap)*(1-d)/5)*5;
+    const m=medCpm[r.type], out=r.cpm==null||m==null?null:r.cpm>=1.5*m?'high':r.cpm<=.5*m?'low':null, cap=1.5*m, d=e.disc;
+    const floor=r.cpm==null?null:Math.floor(Math.min(r.cpm,cap)*(1-d)/5)*5;
+    if(r.cpm==null) flags.push({type:'missing',short:'Price missing',text:`CPM not given in the CSV for the ${r.type} row`});
     if(out) flags.push({type:'cpm',short:'Price outlier',text:`₹${r.cpm} is ${(r.cpm/m).toFixed(2)}× the ${r.type} median of ₹${m}`});
-    F.cpm={status:'given',conf:out?'Low':'High',src:[],method:`₹${r.cpm} given in the CSV. ${(r.cpm/m).toFixed(2)}× the ${r.type} median of ₹${m}.${out?' At or above 1.5×, so it is flagged: the price is kept as quoted, but the floor is worked out from the 1.5× limit and the results show the average without it.':' Inside the normal range (0.5× to 1.5×).'}`};
-    F.floor={status:'estimated',conf:out?'Low':'Medium',src:[],method:`${out&&r.cpm>cap?`Quoted price limited to ₹${cap} (1.5× median), then `:'Quoted CPM '}less ${Math.round(d*100)}%: ${e.discWhy}. Rounded down to ₹5. Never above the quoted CPM.`};
+    F.cpm=r.cpm==null?{status:'missing',conf:'Low',src:[],method:`Not given in the CSV. Left out of the ${r.type} median and every average CPM, and never matches a price filter.`}:{status:'given',conf:out?'Low':'High',src:[],method:`₹${r.cpm} given in the CSV. ${(r.cpm/m).toFixed(2)}× the ${r.type} median of ₹${m}.${out?' At or above 1.5×, so it is flagged: the price is kept as quoted, but the floor is worked out from the 1.5× limit and the results show the average without it.':' Inside the normal range (0.5× to 1.5×).'}`};
+    F.floor=r.cpm==null?{status:'missing',conf:'Low',src:[],method:'Not worked out, because the CSV gives no CPM.'}:{status:'estimated',conf:out?'Low':'Medium',src:[],method:`${out&&r.cpm>cap?`Quoted price limited to ₹${cap} (1.5× median), then `:'Quoted CPM '}less ${Math.round(d*100)}%: ${e.discWhy}. Rounded down to ₹5. Never above the quoted CPM.`};
     // tags
-    const envs=e.envs||(r.type==='OTT'?['OTT','App']:r.type==='CTV'?['CTV']:['Web/mWeb']);
-    const media=e.media||(r.type==='Web'?['Display']:['Video']);
+    const envs=e.envs||(r.type==='OTT'?['OTT','App']:r.type==='CTV'?['CTV']:r.type==='App'?['App']:['Web/mWeb']);
+    const media=e.media||(r.type==='Web'||r.type==='App'?['Display']:['Video']);
     F.platform={status:'known',conf:e.platConf,src:e.platSrc||[],method:r.type==='Web'?'Website, on desktop and mobile browsers. Any separate app is not in this price list.':'From its app store or product pages.'+(e.prop==='JioTV+'?' It has no phone app: JioTV is the separate phone product.':'')};
     F.env={status:'known',conf:'High',src:[],method:e.prop==='JioTV+'?'Listed as both OTT and CTV in the file. It runs only on TVs.':`Listed as ${r.type} in the CSV.${r.type==='OTT'?' OTT apps also count as in-app inventory.':''}`};
-    F.media={status:'estimated',conf:r.type==='Web'?'Medium':'High',src:[],method:e.mediaWhy?e.mediaWhy+'.':r.type==='Web'?`₹${r.cpm} is a display price, so only Display is tagged. Video on this site needs its own quote.`:'In-stream video is what this price buys.'};
+    F.media={status:'estimated',conf:r.type==='Web'?'Medium':r.type==='App'?'Low':'High',src:[],method:e.mediaWhy?e.mediaWhy+'.':r.type==='App'?'In-app ad slots. The file does not say display or video, so Display is assumed; set media in data/enrichment.mjs if the price is for video.':r.cpm==null&&r.type==='Web'?'Website display inventory.':r.type==='Web'?`₹${r.cpm} is a display price, so only Display is tagged. Video on this site needs its own quote.`:'In-stream video is what this price buys.'};
     F.category={status:'known',conf:e.market==='India audience unverified'?'Medium':'High',src:[],method:'Set from what the property mainly carries.'};
     F.language={status:'known',conf:e.langConf,src:e.langSrc,method:e.langNote+' The split between languages is an estimate and does not change reach.'}; if(e.langConf==='Low')F.language.status='estimated';
     F.tier={status:'estimated',conf:'Medium',src:[],method:e.tierWhy+'.'};
@@ -96,7 +101,7 @@ export function build(csv){
     F.market={status:'known',conf:e.market==='India audience unverified'?'Low':'High',src:[],method:(e.marketWhy||'Built for Indian audiences')+'.'};
     return{csvRow:r.csvRow,csvName:r.name,csvType:r.type,prop:e.prop,users,givenUsers:r.users,cpm:r.cpm,floor,cpmOutlier:!!out,plat:e.plat,env:envs,media,cats:e.cats,langs,langMix:e.lang,geo:(()=>{const g=geo.map(x=>+x.toFixed(9));g[0]+=1-sum(g);return g})(),geoTags,metro,gender:g,women,age,inc,aff:[...aff.keys()],tier:e.tier,market:e.market,minors:!!e.minors,overlapWith:e.overlapWith,flags,F};
   });
-  const props=[...new Set(lines.map(l=>l.prop))].map(p=>{const L=lines.filter(l=>l.prop===p).sort((a,b)=>b.users-a.users);return{id:p.toLowerCase().replace(/\+/g,'plus').replace(/[^a-z0-9]+/g,'-'),name:p,overlap:OVERLAP[p]??0,lines:L}});
+  const props=[...new Set(lines.map(l=>l.prop))].map(p=>{const L=lines.filter(l=>l.prop===p).sort((a,b)=>(b.users??-1)-(a.users??-1));return{id:p.toLowerCase().replace(/\+/g,'plus').replace(/[^a-z0-9]+/g,'-'),name:p,overlap:OVERLAP[p]??0,lines:L}});
   return{props,meta:{ages:AGES,incomes:INCOMES,incomeRanges:['₹1,00,000 and above','₹60,000–99,999','₹30,000–59,999','₹15,000–29,999','Under ₹15,000'],metros:METROS,states:STATES.filter(s=>s!=='Delhi NCR'),langs:LANGS,cells:CELLS.map((c,i)=>({id:c.id,state:c.state,metro:c.metro,pop:+pop[i].toFixed(5)})),typical:TYPICAL,universe:958e6,medCpm,vpu,sources,csvRows:rows.length}};
 }
 if(process.argv[1].endsWith('model.mjs')){

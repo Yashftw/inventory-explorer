@@ -74,7 +74,7 @@ td.reach{width:250px}.rt{display:flex;justify-content:space-between;align-items:
 .near{padding:24px 0 60px}.near h3{font-size:19px;font-weight:650;margin-bottom:6px}.near li{padding:7px 0;border-top:1px solid var(--line);display:flex;gap:6px 18px;flex-wrap:wrap}.near li b{font-weight:600;flex:0 0 170px}.near li span{flex:1 1 320px}
 
 .side{position:fixed;z-index:40;top:0;right:0;bottom:0;width:min(560px,100vw);background:#fff;box-shadow:-12px 0 40px rgba(4,30,37,.25);overflow:auto;padding:0 24px 40px;visibility:hidden;transform:translateX(100%);transition:transform .18s,visibility .18s}
-.side.open{visibility:visible;transform:none}
+.side.open{visibility:visible;transform:none;transition:transform .18s}
 .sh{position:sticky;top:0;background:#fff;padding:18px 0 12px;display:flex;gap:12px;align-items:flex-start;border-bottom:1px solid var(--line);z-index:2}.sh h2{font-size:26px;font-weight:650;line-height:1.1}.sh>div{flex:1}
 .x{border:0;background:var(--soft);border-radius:50%;width:40px;height:40px;font-size:22px;line-height:1;flex:none}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin:16px 0}.two div{background:#fff;padding:12px 14px}.two .a{background:var(--deck);color:#fff}.two .a span{color:#b9d0d5}.two b{display:block;font-size:28px;font-weight:650;line-height:1.1}.two span{font-size:15px;color:var(--mute)}
@@ -93,7 +93,7 @@ td.reach{width:250px}.rt{display:flex;justify-content:space-between;align-items:
 .notes{padding:30px 0 80px;max-width:940px}.notes h2{font-size:30px;font-weight:650;line-height:1.1;margin-bottom:8px}.notes h3{font-size:21px;font-weight:650;margin:30px 0 6px;line-height:1.2}.notes p{max-width:72ch}.notes p+p{margin-top:8px}.notes .mini{font-size:16px;min-width:640px}.notes .src li{padding:4px 0}.notes a{color:var(--act)}
 .notes .rules li{padding:8px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:190px 1fr;gap:16px}.notes .rules b{font-weight:600}
 [hidden]{display:none!important}
-@media(max-width:760px){.wrap{padding:0 16px}.frow{flex-direction:column;gap:2px}.frow>b{flex:none;padding:0}.brief{flex-direction:column}.sum h2{font-size:26px}.pop{position:fixed;left:12px;right:12px;top:auto;bottom:12px;width:auto!important;max-height:65vh}.inp{grid-template-columns:1fr 1fr}.br{grid-template-columns:112px 1fr 58px 48px;gap:8px}.side{padding:0 16px 40px}.notes .rules li{grid-template-columns:1fr;gap:2px}.acts{width:100%}.tray{gap:10px}}
+@media(max-width:760px){.wrap{padding:0 16px}.frow{flex-direction:column;gap:2px}.frow>b{flex:none;padding:0}.brief{flex-direction:column}.sum h2{font-size:26px}.pop{position:fixed;left:12px;right:12px;top:auto;bottom:76px;width:auto!important;max-height:calc(100vh - 150px)}.inp{grid-template-columns:1fr 1fr}.br{grid-template-columns:112px 1fr 58px 48px;gap:8px}.side{padding:0 16px 40px}.notes .rules li{grid-template-columns:1fr;gap:2px}.acts{position:fixed;z-index:35;left:0;right:0;bottom:0;margin:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--deck);box-shadow:0 -6px 20px rgba(4,30,37,.3)}body{padding-bottom:70px}.tray{gap:10px;bottom:80px}.toast{bottom:140px}}
 </style></head><body>
 <header class="deck"><div class="wrap">
 <div class="top"><h1>Inventory explorer</h1><p id="tagline"></p>

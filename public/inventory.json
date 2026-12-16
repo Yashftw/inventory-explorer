@@ -1896,8 +1896,8 @@
       },
       "gender": {
        "status": "estimated",
-       "conf": "Medium",
-       "method": "Starts at 46% women among Indian OTT viewers. +26.9 points for K-drama and romance audience. Result 73%. 8.0% left as unknown: account needed for most features.",
+       "conf": "Low",
+       "method": "Starts at 46% women among Indian OTT viewers. +26.9 points for K-drama and romance audience (size of this step is assumed). Result 73%. 8.0% left as unknown: account needed for most features.",
        "src": [
         "iamai24"
        ]
@@ -2923,8 +2923,8 @@
       },
       "gender": {
        "status": "estimated",
-       "conf": "Medium",
-       "method": "Starts at 46% women among Indian OTT viewers. −19.3 points for home-server hobbyists, mostly men. Result 27%. 9.0% left as unknown: free viewing without login.",
+       "conf": "Low",
+       "method": "Starts at 46% women among Indian OTT viewers. −19.3 points for home-server hobbyists, mostly men (size of this step is assumed). Result 27%. 9.0% left as unknown: free viewing without login.",
        "src": [
         "iamai24"
        ]
