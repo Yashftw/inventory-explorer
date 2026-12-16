@@ -1,0 +1,1 @@
+{"name":"inventory-explorer","version":"1.0.0","private":true,"type":"module","scripts":{"build":"node scripts/build.mjs","test":"node scripts/test.mjs","start":"node scripts/build.mjs && node scripts/serve.mjs"},"engines":{"node":">=18"}}

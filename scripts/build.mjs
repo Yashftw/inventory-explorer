@@ -1,0 +1,12 @@
+import fs from 'node:fs';import {build} from './model.mjs';
+const R=p=>fs.readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const data=build(R('data/input.csv'));
+const font=fs.readFileSync(new URL('../src/anek-latin.woff2',import.meta.url)).toString('base64');
+const font2=fs.readFileSync(new URL('../src/anek-latin-ext.woff2',import.meta.url)).toString('base64');
+const face=(f,u)=>`@font-face{font-family:"Anek Latin";font-weight:100 800;font-display:swap;src:url(data:font/woff2;base64,${f}) format("woff2");unicode-range:${u}}`;
+const css=face(font2,'U+20A0-20CF,U+0100-02FF')+'\n'+face(font,'U+0000-00FF,U+2000-206F,U+2122,U+2190-2193,U+2212,U+2215');
+const html=R('src/page.html').replace('/*FONT*/',()=>css).replace('/*DATA*/',()=>'const DATA='+JSON.stringify(data).replace(/</g,'\\u003c')+';').replace('/*ENGINE*/',()=>R('src/engine.js')).replace('/*APP*/',()=>R('src/app.js'));
+fs.mkdirSync(new URL('../public/',import.meta.url),{recursive:true});
+fs.writeFileSync(new URL('../public/index.html',import.meta.url),html);
+fs.writeFileSync(new URL('../public/inventory.json',import.meta.url),JSON.stringify(data,null,1));
+console.log('Built public/index.html:',data.props.length,'properties from',data.meta.csvRows,'rows,',Math.round(html.length/1024)+' KB');
