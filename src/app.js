@@ -43,7 +43,7 @@ function pop(k){const d=DEF[k];
   const opt=v=>`<label><input type="checkbox" value="${esc(v)}"${draft[k].includes(v)?' checked':''}><span>${esc(v)}${k==='income'?`<br><span class="sub">${RANGE[v]}</span>`:''}</span><i title="Properties that match if you pick only this, with your other filters">${countIf(k,v)}</i></label>`;
   return`<div class="pop" role="group" aria-label="${d.n}">${d.h?`<p class="hint">${d.h}</p>`:''}${(d.g||[['',d.o]]).map(([h,o])=>(h?`<h4>${h}</h4>`:'')+o.map(opt).join('')).join('')}${d.w?`<label style="border-top:1px solid var(--line);border-radius:0;margin-top:4px;align-items:flex-start"><input type="checkbox" data-weak${draft.weak?' checked':''}><span>Include weak matches<br><span class="sub">Off: keeps properties where the group’s share is at least 80% of the average Indian internet user’s.</span></span></label>`:''}</div>`}
 for(const r in ROWS){const el=$(r);
-  el.addEventListener('click',e=>{const c=e.target.closest('.chip');if(c){const k=c.parentNode.dataset.k;open=open===k?null:k;drawChips();if(open)placePop();else focusChip(k);return}
+  el.addEventListener('click',e=>{const c=e.target.closest('.chip');if(c){const k=c.parentNode.dataset.k;open=open===k?null:k;drawChips();if(open){document.querySelector('.pop')?.classList.add('in');placePop()}else focusChip(k);return}
     const q=e.target.closest('[data-q]');if(q){const k=q.closest('.fx').dataset.k,[a,b]=DEF[k].r;draft[a]=null;draft[b]=+q.dataset.q;drawChips();placePop()}});
   el.addEventListener('change',e=>{const k=e.target.closest('.fx')?.dataset.k;if(!k)return;const top=e.target.closest('.pop').scrollTop;let foc;
     if('weak'in e.target.dataset){draft.weak=e.target.checked;foc='[data-weak]'}
